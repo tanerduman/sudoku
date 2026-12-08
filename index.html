@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Mürekkep — Sudoku</title>
+    <meta
+      name="description"
+      content="Kâğıt ve mürekkep üstünde sakin bir sudoku. Kolaydan ustaya, bugünün kâğıdı ya da serbest oyun."
+    />
+    <meta name="theme-color" content="#e6d9c6" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#board">Tahtaya geç</a>
+    <div class="frame">
+      <header class="top">
+        <div class="brand">
+          <span class="mark" aria-hidden="true">M</span>
+          <div>
+            <h1>Mürekkep</h1>
+            <p>Sudoku atölyesi</p>
+          </div>
+        </div>
+        <div class="top-meta">
+          <time id="today"></time>
+          <p class="edition" id="edition">Serbest</p>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="stage">
+          <h2 class="sr" id="board-label">Sudoku tahtası</h2>
+          <div class="sheet">
+            <span class="crop tl" aria-hidden="true"></span>
+            <span class="crop tr" aria-hidden="true"></span>
+            <span class="crop bl" aria-hidden="true"></span>
+            <span class="crop br" aria-hidden="true"></span>
+            <div id="board" class="board" role="grid" aria-labelledby="board-label"></div>
+            <div id="veil" class="veil" hidden>
+              <div class="veil-card">
+                <p id="veil-title">Duraklatıldı</p>
+                <button type="button" id="resume" class="solid">Sürdür</button>
+              </div>
+            </div>
+            <div id="win" class="win" hidden>
+              <div class="win-card">
+                <span class="mark stamp" aria-hidden="true">M</span>
+                <h2 id="win-title">Kâğıt tamam.</h2>
+                <p id="win-detail"></p>
+                <div class="win-actions">
+                  <button type="button" id="win-again" class="solid">Yeni kâğıt</button>
+                  <button type="button" id="win-look" class="quiet">Tahtaya bak</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p id="status" class="status" role="status">Kâğıt hazırlanıyor.</p>
+        </section>
+
+        <aside class="side" aria-label="Oyun araçları">
+          <div class="meters">
+            <div>
+              <span class="kicker">Süre</span>
+              <strong id="timer">00:00</strong>
+            </div>
+            <div>
+              <span class="kicker">Hata</span>
+              <strong id="mistakes">0</strong>
+            </div>
+            <div>
+              <span class="kicker">İpucu</span>
+              <strong id="hints">0</strong>
+            </div>
+          </div>
+
+          <div class="levels" role="radiogroup" aria-label="Zorluk">
+            <button type="button" role="radio" data-level="kolay" aria-checked="false">Kolay</button>
+            <button type="button" role="radio" data-level="orta" aria-checked="true">Orta</button>
+            <button type="button" role="radio" data-level="zor" aria-checked="false">Zor</button>
+            <button type="button" role="radio" data-level="usta" aria-checked="false">Usta</button>
+          </div>
+
+          <div class="pad" id="pad" role="group" aria-label="Rakamlar"></div>
+
+          <div class="tools">
+            <button type="button" id="tool-note" aria-pressed="false" aria-keyshortcuts="N">Not</button>
+            <button type="button" id="tool-erase">Sil</button>
+            <button type="button" id="tool-undo" aria-keyshortcuts="Control+Z">Geri</button>
+            <button type="button" id="tool-hint">İpucu</button>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="new-game" class="solid">Yeni kâğıt</button>
+            <button type="button" id="daily" class="quiet">Bugünün kâğıdı</button>
+            <button type="button" id="pause" class="quiet">Duraklat</button>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="foot">
+        <details>
+          <summary>Nasıl oynanır</summary>
+          <div class="help">
+            <p>
+              Her satır, her sütun ve her kalın çerçeveli kutu, 1’den 9’a kadar rakamları birer kez taşır.
+              Koyu rakamlar kâğıda basılıdır. Mavi rakamlar senin mürekkebindir. Uymayan rakam kırmızıya döner.
+            </p>
+            <p>
+              Not, karenin içine küçük adaylar bırakır. Aynı rakama tekrar basmak kareyi boşaltır.
+              Ok tuşları dolaşır, 1–9 yazar, silme tuşu boşaltır, N notu açar, Ctrl+Z ya da Cmd+Z geri alır.
+            </p>
+          </div>
+        </details>
+        <p class="colophon">Kâğıt senin. Mürekkep de.</p>
+      </footer>
+    </div>
+
+    <dialog id="confirm" aria-labelledby="confirm-title">
+      <form method="dialog">
+        <h2 id="confirm-title">Bu kâğıt kapanacak.</h2>
+        <p id="confirm-copy">Üzerindeki rakamlar silinir.</p>
+        <div class="dialog-actions">
+          <button id="confirm-ok" value="ok" class="solid">Yeni kâğıt aç</button>
+          <button value="cancel" class="quiet">Kal</button>
+        </div>
+      </form>
+    </dialog>
+
+    <noscript>
+      <p class="noscript">Mürekkep, oynamak için JavaScript ister.</p>
+    </noscript>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
